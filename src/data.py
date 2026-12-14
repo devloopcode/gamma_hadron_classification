@@ -1,12 +1,12 @@
 import pandas as pd
 import numpy as np
-import src.config
+from src.config import TARGET_COL
 from sklearn.preprocessing import StandardScaler
 from imblearn.over_sampling import RandomOverSampler
 
 def scale_datasets(df: pd.DataFrame, over_sample: bool = False) -> tuple[np.ndarray, pd.DataFrame, pd.Series]:
-    X = df[df.columns != config.TARGET_COL]
-    y = df[config.TARGET_COL]
+    X = df.drop(columns=TARGET_COL)
+    y = df[TARGET_COL]
 
     scaler = StandardScaler()
 
