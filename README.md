@@ -14,7 +14,10 @@ Classifying gamma-ray vs. hadron (background) events from the [MAGIC Gamma Teles
 .
 ├── data/
 │   └── magic04.data     # raw dataset (CSV, no header)
-├── config.py            # paths and column names
+├── src/
+│   ├── config.py        # paths and column names
+│   ├── data.py          # scaling and oversampling
+│   └── plots.py         # plotting helpers
 ├── magic04.ipynb        # main notebook
 └── requirements.txt
 ```
@@ -35,11 +38,11 @@ Then open `magic04.ipynb` and select the `.venv` kernel.
 
 ```python
 import pandas as pd
-import config
+from src import config
 
-df = pd.read_csv(config.RAW_CSV, names=config.cols)
+df = pd.read_csv(config.RAW_CSV, names=config.COLUMNS)
 ```
 
 ## Tools
 
-pandas, NumPy, scikit-learn, Optuna (hyperparameter tuning), matplotlib, seaborn.
+pandas, NumPy, scikit-learn, Optuna (hyperparameter tuning), matplotlib.
