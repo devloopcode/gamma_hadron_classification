@@ -36,6 +36,8 @@ Then open `magic04.ipynb` and select the `.venv` kernel.
 
 ## Usage
 
+Run the notebook (or any script) from the project root so that `from src import ...` works.
+
 ```python
 import pandas as pd
 from src import config
@@ -45,4 +47,4 @@ df = pd.read_csv(config.RAW_CSV, names=config.COLUMNS)
 
 ## Tools
 
-pandas, NumPy, scikit-learn, Optuna (hyperparameter tuning), matplotlib.
+pandas, NumPy, scikit-learn, imbalanced-learn (class balancing), Optuna (hyperparameter tuning), matplotlib.
